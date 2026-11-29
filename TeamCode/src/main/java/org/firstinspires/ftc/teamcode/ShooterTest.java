@@ -33,7 +33,7 @@ public class ShooterTest extends LinearOpMode {
         double kickerPos = 0;
 
         elevator = hardwareMap.get(Servo.class, "elevator");
-        double elePos = 0;
+        double elePos = .5;
 
         while (opModeIsActive()){
             // target RPM * ticks per revolution / 60 (ticks per minute / 60 = ticks per second)
@@ -88,16 +88,14 @@ public class ShooterTest extends LinearOpMode {
             kicker.setPosition(kickerPos);
             telemetry.addLine("Kicker Position:" + kickerPos);
 
-            /*
-            if (gamepad1.dpadDownWasPressed()) {
+            if (gamepad1.dpadLeftWasPressed()) {
                 elePos -= 0.05;
             }
-            else if (gamepad1.dpadUpWasPressed()) {
+            else if (gamepad1.dpadRightWasPressed()) {
                 elePos += 0.05;
             }
             elevator.setPosition(elePos);
             telemetry.addLine("Elevator Pos: "+elePos);
-             */
 
             telemetry.update();
         }
