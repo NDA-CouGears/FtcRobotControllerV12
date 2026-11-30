@@ -58,7 +58,7 @@ public class Launch implements Command {
 
     @Override
     public boolean done() {
-        return !robot.shoot.isBusy();
+        return remainingShots == 0 && kickState == WAIT_DOWN;
     }
 
     @Override
@@ -78,7 +78,7 @@ public class Launch implements Command {
                 }
                 break;
             case WAIT_DOWN:
-                if (timer.milliseconds() > 500) {
+                if (timer.milliseconds() > 1000) {
                     remainingShots--;
                     if (remainingShots > 0)
                         kickState = KICK;

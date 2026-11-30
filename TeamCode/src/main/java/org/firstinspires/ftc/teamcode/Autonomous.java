@@ -38,13 +38,16 @@ public class Autonomous extends RobotParent{
         if ((config.startPos.equals("AUDIENCE") && !config.blueAlliance) ||
             (config.startPos.equals("SCORING") && config.blueAlliance)) {
             drive.setPos(DriveTrain.createPose(59, 9, 90));
-            commands.add(new SetShootSpeed(this, .5));
+            commands.add(new SetShootSpeed(this, .44));
+            commands.add(new Wait(this,2));
             commands.add(new Launch(this, 4));
+            /*
             commands.add(intakeOn(this, 0.5, true));
             commands.add(drive.curve(59, 9, 90, 24, 37.07, 90, 9, 9, 90));
             commands.add(new Wait(this, 4));
             commands.add(intakeOff(this));
             commands.add(drive.curve(9, 9, 90, 24, 37, 90, 9, 100, 90));
+             */
         }
         else if ((config.startPos.equals("SCORING") && !config.blueAlliance) ||
                 (config.startPos.equals("AUDIENCE") && config.blueAlliance)) {
