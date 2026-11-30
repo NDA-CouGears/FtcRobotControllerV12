@@ -53,7 +53,7 @@ public class Autonomous extends RobotParent{
                         new Wait(this, 4),
                         intakeOff(this),
 
-                        
+
                         drive.curve(9,9,-90,24,37,-90,9,100,-90)
                 ));
 

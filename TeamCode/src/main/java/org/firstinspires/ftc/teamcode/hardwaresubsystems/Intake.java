@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.hardwaresubsystems;
 
 import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.hardwareMap;
 
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.util.Range;
 
@@ -19,6 +20,8 @@ public class Intake extends HardwareSubsystem {
     public void init(RobotParent robotParent) {
         super.init(robotParent);
         intakeSpinny = robot.hardwareMap.get(DcMotorEx.class, "intake spinny");
+        intakeSpinny.setDirection(DcMotor.Direction.REVERSE);
+
     }
 
     public void setIntakeSpeed(double speed) {
@@ -30,8 +33,22 @@ public class Intake extends HardwareSubsystem {
         return ControlIntake.intakeOn(robot,speed,forward);
     }
 
+    public void intakeOn(boolean forward) {
+        if (forward){
+            setIntakeSpeed(0.75);
+        }
+        else{
+            setIntakeSpeed(-0.75);
+        }
+    }
+
+
     public ControlIntake intakeOff() {
         return ControlIntake.intakeOff(robot);
+    }
+
+    public void setIntakeOff(){
+        setIntakeSpeed(0);
     }
 
     public double getIntakeSpeed() {
