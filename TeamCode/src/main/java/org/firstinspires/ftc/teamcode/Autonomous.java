@@ -5,6 +5,7 @@ import static com.pedropathing.ivy.groups.Groups.sequential;
 import static org.firstinspires.ftc.teamcode.commands.ControlIntake.intakeOff;
 import static org.firstinspires.ftc.teamcode.commands.ControlIntake.intakeOn;
 
+import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 
 import org.firstinspires.ftc.teamcode.commands.ControlIntake;
@@ -12,6 +13,8 @@ import org.firstinspires.ftc.teamcode.commands.SetShootSpeed;
 import org.firstinspires.ftc.teamcode.commands.Launch;
 import org.firstinspires.ftc.teamcode.commands.Wait;
 import org.firstinspires.ftc.teamcode.hardwaresubsystems.DriveTrain;
+
+import java.util.ArrayList;
 
 @com.qualcomm.robotcore.eventloop.opmode.Autonomous(name = "auto")
 public class Autonomous extends RobotParent{
@@ -24,39 +27,35 @@ public class Autonomous extends RobotParent{
     @Override
     public void start() {
         super.start();
-        drive.mirror();
-        drive.setPos(DriveTrain.createPose(56,8.5,90));
+
+        ArrayList<Command> commands = new ArrayList<Command>();
+
+        if (config.blueAlliance) drive.mirror();
+
         //ATTENTION
         //FORWARD IS THE DIRECTION OF THE INTAKE
-        //path 1
-        //shoot and park
-        /*
-        Scheduler.schedule(
-                sequential(
-                        // shoot UNTESTED !!!!!!!!!!!!!!!
-                        new SetShootSpeed(this,.5),
-                        new Launch(this,4),
-                        // park
-                        drive.curve(56,8.5,-90,24,37,-90,9,100,-90)
-                ));
 
-         */
+        if ((config.startPos.equals("AUDIENCE") && !config.blueAlliance) ||
+            (config.startPos.equals("SCORING") && config.blueAlliance)) {
+            drive.setPos(DriveTrain.createPose(59, 9, 90));
+            commands.add(new SetShootSpeed(this, .5));
+            commands.add(new Launch(this, 4));
+            commands.add(intakeOn(this, 0.5, true));
+            commands.add(drive.curve(59, 9, 90, 24, 37.07, 90, 9, 9, 90));
+            commands.add(new Wait(this, 4));
+            commands.add(intakeOff(this));
+            commands.add(drive.curve(9, 9, 90, 24, 37, 90, 9, 100, 90));
+        }
+        else if ((config.startPos.equals("SCORING") && !config.blueAlliance) ||
+                (config.startPos.equals("AUDIENCE") && config.blueAlliance)) {
+            // JUST TESTING RANDOMLY
+            drive.setPos(DriveTrain.createPose(59,133,270));
+            commands.add(new Wait(this,5));
+            commands.add(drive.line(59,133,270,59,120,270));
+        }
 
-        //path 2
-        //shoot, pickup line, park
-        Scheduler.schedule(
-                sequential(
-                        new SetShootSpeed(this,.5),
-                        new Launch(this,4),
-                        intakeOn(this, 0.5, true),
-                        drive.curve(56, 8.5, -90, 24, 37.07, -90, 9, 9, -90),
-                        new Wait(this, 4),
-                        intakeOff(this),
-
-                        
-                        drive.curve(9,9,-90,24,37,-90,9,100,-90)
-                ));
-
+        Command autoRoutine = sequential(commands.toArray(new Command[0]));
+        autoRoutine.schedule();
     }
 
     @Override

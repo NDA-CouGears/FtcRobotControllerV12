@@ -4,6 +4,9 @@ import com.qualcomm.robotcore.hardware.Gamepad;
 import com.qualcomm.robotcore.robot.Robot;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
 import org.firstinspires.ftc.robotcore.internal.system.AppUtil;
 import org.firstinspires.ftc.teamcode.RobotParent;
 import org.json.JSONObject;
@@ -14,7 +17,9 @@ import java.io.FileWriter;
 
 public class Config extends HardwareSubsystem {
     private static final File CONFIG_FILE = AppUtil.getInstance().getSettingsFile("robot_config.json");
-    public boolean blueAlliance = true;
+    public boolean blueAlliance = false;
+    public String startPos = "AUDIENCE";
+    public int delay = 0;
 
     @Override
     public void init(RobotParent robotParent) {
@@ -26,7 +31,8 @@ public class Config extends HardwareSubsystem {
         try (FileWriter writer = new FileWriter(CONFIG_FILE)) {
             JSONObject json = new JSONObject();
             json.put("blueAlliance", blueAlliance);
-
+            json.put("startPos", startPos);
+            json.put("delay", delay);
 
         } catch (Exception e) {
             throw new RuntimeException(e);
@@ -46,6 +52,9 @@ public class Config extends HardwareSubsystem {
             JSONObject json = new JSONObject(new String(buffer));
 
             blueAlliance = json.getBoolean("blueAlliance");
+            startPos = json.getString("startPos");
+            delay = json.getInt("delay");
+
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
@@ -61,6 +70,8 @@ public class Config extends HardwareSubsystem {
         // Display current menu state
         telemetry.addLine("dpad.y to select, dpad.x to change value");
         telemetry.addLine(String.format("%s alliance %s", curMenu == 0 ? "*" : "-", blueAlliance ? "BLUE" : "RED"));
+        telemetry.addLine(String.format("%s start position %s", curMenu == 1 ? "*" : "-", startPos));
+        telemetry.addLine(String.format("%s delay %s", curMenu == 2 ? "*" : "-", delay));
 
 
         // Do not allow another input after the dpad was pressed until it is released
@@ -78,38 +89,52 @@ public class Config extends HardwareSubsystem {
         }
 
         // Navigate between menu options
-        // commented out b/c we only have one option for now
-        /*
-        if (gamepad.dpad_down && curMenu < 6) {
+        if (gamepad.dpad_down && curMenu < 3) {
             curMenu++;
             dpadPressed = true;
         } else if (gamepad.dpad_up && curMenu > 0) {
             curMenu--;
             dpadPressed = true;
-        */
-
-        // Update selected value
-        double delta = 0;
-        if (gamepad.dpad_left) {
-            delta = -1;
-        } else if (gamepad.dpad_right) {
-            delta = 1;
         }
 
-        // Apply any changes
-        if (delta != 0) {
-            dpadPressed = true;
-            changed = true;
-            switch (curMenu) {
-                case 0:
-                    blueAlliance = !blueAlliance;
-                    break;
+            // Update selected value
+            int delta = 0;
+            if (gamepad.dpad_left) {
+                delta = -1;
+            } else if (gamepad.dpad_right) {
+                delta = 1;
             }
-        }
 
-        if (changed) {
-            save();
-        }
+            // Apply any changes
+            if (delta != 0) {
+                dpadPressed = true;
+                changed = true;
+                switch (curMenu) {
+                    case 0:
+                        blueAlliance = !blueAlliance;
+                        break;
+                    case 1:
+                        switch (startPos) {
+                            case "AUDIENCE":
+                                startPos = "SCORING";
+                                break;
+                            case "SCORING":
+                                startPos = "CORNER";
+                                break;
+                            case "CORNER":
+                                startPos = "AUDIENCE";
+                                break;
+                        }
+                    case 2:
+                        if (delay + delta >= 0) delay += delta;
+
+                }
+            }
+
+            if (changed) {
+                save();
+            }
+
     }
 
     @Override
