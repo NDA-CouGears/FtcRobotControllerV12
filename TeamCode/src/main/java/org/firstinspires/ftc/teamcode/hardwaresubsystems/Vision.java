@@ -58,7 +58,7 @@ public class Vision extends HardwareSubsystem{
         tagPortal = builder.build();
 
         elevator = robot.hardwareMap.get(Servo.class, "elevator");
-        elevator.setPosition(.75); // we found that this angle works to see the tags
+        elevator.setPosition(.25); // we found that this angle works to see the tags
     }
 
     @Override

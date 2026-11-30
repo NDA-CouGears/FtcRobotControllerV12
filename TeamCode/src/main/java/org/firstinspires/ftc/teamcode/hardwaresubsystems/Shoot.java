@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.hardwaresubsystems;
 
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
@@ -19,6 +20,7 @@ public class Shoot extends HardwareSubsystem {
     public void init(RobotParent robotParent) {
         super.init(robotParent);
         shooter = robot.hardwareMap.get(DcMotorEx.class, "shoot");
+        shooter.setDirection(DcMotor.Direction.REVERSE);
         kicker = robotParent.hardwareMap.get(Servo.class, "kicker");
         kicker.setPosition(0);
     }

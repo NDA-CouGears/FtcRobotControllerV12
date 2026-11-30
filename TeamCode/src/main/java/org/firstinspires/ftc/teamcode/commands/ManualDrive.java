@@ -6,6 +6,7 @@ import com.pedropathing.ivy.behaviors.ConflictBehavior;
 import com.pedropathing.ivy.behaviors.EndCondition;
 import com.pedropathing.ivy.behaviors.InterruptedBehavior;
 import com.qualcomm.robotcore.hardware.Gamepad;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.RobotParent;
 
@@ -32,6 +33,11 @@ public class ManualDrive implements Command {
 
     private final RobotParent robot;
     private final Gamepad gamepad;
+
+    private boolean intakeOn = false;
+
+    private boolean shootOn = false;
+    private ElapsedTime timer = new ElapsedTime();
 
     public ManualDrive(RobotParent robot, Gamepad gamepad) {
         this.robot = robot;
@@ -79,11 +85,10 @@ public class ManualDrive implements Command {
 
     @Override
     public void execute() {
-        double forward = gamepad.left_stick_y;
-        double lateral = gamepad.left_stick_x;
-        double turn = gamepad.right_stick_x;
-
-        robot.drive.manual(forward, lateral, turn);
+        mecanumDrive();
+        intakeOn();
+        shootOn();
+        shootPollen();
     }
 
     @Override
@@ -94,5 +99,52 @@ public class ManualDrive implements Command {
 
     @Override
     public void end(EndCondition endCondition) {
+    }
+
+    public void mecanumDrive(){
+        double forward = gamepad.left_stick_y;
+        double lateral = gamepad.left_stick_x;
+        double turn = gamepad.right_stick_x;
+
+        robot.drive.manual(forward, lateral, turn);
+    }
+
+    public void intakeOn(){
+        boolean rightPressed = gamepad.rightBumperWasPressed();
+        boolean leftPressed = gamepad.leftBumperWasPressed();
+        if (rightPressed || leftPressed){
+            intakeOn = !intakeOn;
+        }
+        if (intakeOn && rightPressed){
+            robot.intake.intakeOn(true);
+        }
+        else if (intakeOn && leftPressed){
+            robot.intake.intakeOn(false);
+        }
+        else if (!intakeOn){
+            robot.intake.setIntakeOff(); //redundant
+        }
+    }
+
+    public void shootOn(){
+        if (gamepad.xWasPressed()){
+            shootOn = !shootOn;
+        }
+        if (shootOn){
+            robot.shoot.setShooter(0.44);
+        }
+        else{
+            robot.shoot.setShooter(0); //optimize this
+        }
+    }
+
+    public void shootPollen(){
+        if (gamepad.yWasPressed()){
+            timer.reset();
+            robot.shoot.kick(true);
+        }
+        if (timer.milliseconds() > 500){
+            robot.shoot.kick(false); //optimize
+        }
     }
 }
