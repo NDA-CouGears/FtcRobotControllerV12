@@ -131,7 +131,7 @@ public class ManualDrive implements Command {
             shootOn = !shootOn;
         }
         if (shootOn){
-            robot.shoot.setShooter(0.5);
+            robot.shoot.setShooter(0.44);
         }
         else{
             robot.shoot.setShooter(0); //optimize this
