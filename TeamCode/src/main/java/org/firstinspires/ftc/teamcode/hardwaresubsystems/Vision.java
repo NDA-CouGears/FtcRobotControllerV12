@@ -89,9 +89,9 @@ public class Vision extends HardwareSubsystem{
     public boolean isHiveUp(boolean red, boolean audience) {
         for (AprilTagDetection tag : tagProcessor.getDetections()) {
             if (tag instanceof AprilTagClusterDetection) {
-                AprilTagClusterDetection cluster = (AprilTagClusterDetection)cluster;
+                AprilTagClusterDetection cluster = (AprilTagClusterDetection)tag;
                 String name = ((AprilTagClusterDetection) cluster).metadata.name;
-                if (cluster.ftcPose.z > ){
+                if (cluster.ftcPose.z > 0){
 
                 }
                 if (red && audience && name.equals("RED AUDIENCE")) return true;

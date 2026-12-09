@@ -4,6 +4,7 @@ import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.har
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.Range;
 
 import org.firstinspires.ftc.teamcode.RobotParent;
@@ -11,6 +12,7 @@ import org.firstinspires.ftc.teamcode.commands.ControlIntake;
 import org.firstinspires.ftc.teamcode.hardwaresubsystems.HardwareSubsystem;
 
 public class Intake extends HardwareSubsystem {
+    private Servo picker = null;
     private DcMotorEx intakeSpinny = null;
 
     // target RPM * ticks per revolution / 60 (ticks per minute / 60 = ticks per second)
@@ -22,7 +24,15 @@ public class Intake extends HardwareSubsystem {
         super.init(robotParent);
         intakeSpinny = robot.hardwareMap.get(DcMotorEx.class, "intake spinny");
         intakeSpinny.setDirection(DcMotor.Direction.REVERSE);
+        picker = robot.hardwareMap.get(Servo.class, "picker");
+    }
 
+    public void pickerUp() {
+        picker.setPosition(0.85);
+    }
+
+    public void pickerDown() {
+        picker.setPosition(0.375);
     }
 
     public void setIntakeSpeed(double speed) {

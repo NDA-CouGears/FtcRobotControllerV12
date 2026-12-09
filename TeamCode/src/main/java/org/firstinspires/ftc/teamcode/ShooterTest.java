@@ -15,6 +15,7 @@ public class ShooterTest extends LinearOpMode {
     DcMotorEx intake;
     Servo kicker;
     Servo elevator;
+    Servo picker;
 
     float speed;
 
@@ -34,6 +35,9 @@ public class ShooterTest extends LinearOpMode {
 
         elevator = hardwareMap.get(Servo.class, "elevator");
         double elePos = .5;
+
+        picker = hardwareMap.get(Servo.class, "picker");
+        double pickerPos = 0.5;
 
         while (opModeIsActive()){
             // target RPM * ticks per revolution / 60 (ticks per minute / 60 = ticks per second)
@@ -96,6 +100,15 @@ public class ShooterTest extends LinearOpMode {
             }
             elevator.setPosition(elePos);
             telemetry.addLine("Elevator Pos: "+elePos);
+
+            if (gamepad2.dpadUpWasPressed()) {
+                pickerPos -= 0.05;
+            }
+            else if (gamepad2.dpadDownWasPressed()) {
+                pickerPos += 0.05;
+            }
+            picker.setPosition(pickerPos);
+            telemetry.addLine("Picker Pos: "+pickerPos);
 
             telemetry.update();
         }
