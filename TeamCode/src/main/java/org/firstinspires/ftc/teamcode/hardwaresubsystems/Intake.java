@@ -14,7 +14,8 @@ public class Intake extends HardwareSubsystem {
     private DcMotorEx intakeSpinny = null;
 
     // target RPM * ticks per revolution / 60 (ticks per minute / 60 = ticks per second)
-    private final int INTAKE_SPEED = 1620*28/60;
+    private final int INTAKE_SPEED = 6000*28/60; //don't know rpm's from this
+    
 
     @Override
     public void init(RobotParent robotParent) {
