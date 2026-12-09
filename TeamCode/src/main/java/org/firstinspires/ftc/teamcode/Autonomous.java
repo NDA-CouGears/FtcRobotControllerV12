@@ -12,6 +12,7 @@ import org.firstinspires.ftc.teamcode.commands.ControlIntake;
 import org.firstinspires.ftc.teamcode.commands.SetShootSpeed;
 import org.firstinspires.ftc.teamcode.commands.Launch;
 import org.firstinspires.ftc.teamcode.commands.Wait;
+import org.firstinspires.ftc.teamcode.commands.WaitForTip;
 import org.firstinspires.ftc.teamcode.hardwaresubsystems.DriveTrain;
 
 import java.util.ArrayList;
@@ -53,8 +54,8 @@ public class Autonomous extends RobotParent{
                 (config.startPos.equals("AUDIENCE") && config.blueAlliance)) {
             // JUST TESTING RANDOMLY
             drive.setPos(DriveTrain.createPose(59,133,270));
-            commands.add(new Wait(this,5));
-            commands.add(drive.line(59,133,270,59,120,270));
+            commands.add(new WaitForTip(this,!config.blueAlliance, config.startPos.equals("AUDIENCE")));
+            commands.add(drive.line(59,133,270,59,123,270));
         }
 
         Command autoRoutine = sequential(commands.toArray(new Command[0]));

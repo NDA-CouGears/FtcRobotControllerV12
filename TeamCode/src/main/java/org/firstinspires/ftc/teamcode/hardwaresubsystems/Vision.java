@@ -86,6 +86,22 @@ public class Vision extends HardwareSubsystem{
             }
         }
     }
+    public boolean isHiveUp(boolean red, boolean audience) {
+        for (AprilTagDetection tag : tagProcessor.getDetections()) {
+            if (tag instanceof AprilTagClusterDetection) {
+                AprilTagClusterDetection cluster = (AprilTagClusterDetection)cluster;
+                String name = ((AprilTagClusterDetection) cluster).metadata.name;
+                if (cluster.ftcPose.z > ){
+
+                }
+                if (red && audience && name.equals("RED AUDIENCE")) return true;
+                else if (!red && audience && name.equals("BLUE AUDIENCE")) return true;
+                else if (red && !audience && name.equals("RED SCORING")) return true;
+                else if (!red && !audience && name.equals("BLUE SCORING")) return true;
+            }
+        }
+        return false;
+    }
 
     @Override
     public void end() {
