@@ -13,7 +13,7 @@ public class Shoot extends HardwareSubsystem {
     private DcMotorEx shooter;
     private Servo kicker;
     // target RPM * ticks per revolution / 60 (ticks per minute / 60 = ticks per second)
-    private final int MAX_SHOOT_SPEED = 6000*28/60;
+    public static final int MAX_SHOOT_SPEED = 6000*28/60;
 
 
     @Override
@@ -29,13 +29,17 @@ public class Shoot extends HardwareSubsystem {
         return shooter.isBusy();
     }
 
-    public SetShootSpeed setShootSpeed(double multiplier) {
-        return SetShootSpeed.setShootSpeed(robot,multiplier);
+    public SetShootSpeed setShootSpeed(double multiplier, boolean wait) {
+        return SetShootSpeed.setShootSpeed(robot,multiplier,wait);
     }
 
     public void setShooter(double multiplier) {
         multiplier = Range.clip(multiplier,0,1);
         shooter.setVelocity(MAX_SHOOT_SPEED*multiplier);
+    }
+
+    public double getSpeed() {
+        return shooter.getVelocity();
     }
 
     public void kick(boolean up) {
