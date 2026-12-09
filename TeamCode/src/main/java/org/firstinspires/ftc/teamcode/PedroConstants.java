@@ -63,7 +63,7 @@ public class PedroConstants {
                 c.maxAchievableStrafeVelocity.set(52.207471888687095);
                 c.naturalForwardDeceleration.set(32.50459264390932);
                 c.naturalStrafeDeceleration.set(58.66255034446816);
-                c.timeoutConstraint.set(4000.);
+                c.timeoutConstraint.set(100.);
             }
     );
 

@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.hardwaresubsystems;
 
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
+import com.qualcomm.robotcore.hardware.PIDFCoefficients;
 import com.qualcomm.robotcore.hardware.Servo;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.util.Range;
@@ -21,6 +22,8 @@ public class Shoot extends HardwareSubsystem {
         super.init(robotParent);
         shooter = robot.hardwareMap.get(DcMotorEx.class, "shoot");
         shooter.setDirection(DcMotor.Direction.REVERSE);
+        PIDFCoefficients coefficients = new PIDFCoefficients(45.,3.,0,2.);
+        shooter.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, coefficients);
         kicker = robotParent.hardwareMap.get(Servo.class, "kicker");
         kicker.setPosition(0);
     }

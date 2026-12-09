@@ -64,7 +64,8 @@ public class SetShootSpeed implements Command {
 
     @Override
     public boolean done() {
-        return !wait || ((timer.milliseconds() >= 300) && (robot.shoot.getSpeed() >= Shoot.MAX_SHOOT_SPEED*multiplier));
+        if (!wait) return true;
+        return (timer.milliseconds()>=500) && (Math.abs(robot.shoot.getSpeed() - Shoot.MAX_SHOOT_SPEED*multiplier)<=10);
     }
 
     @Override

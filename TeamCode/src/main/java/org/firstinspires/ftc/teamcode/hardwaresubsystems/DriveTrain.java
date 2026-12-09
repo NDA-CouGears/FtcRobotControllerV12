@@ -22,14 +22,15 @@ public class DriveTrain extends HardwareSubsystem {
         factory = PoseFactory.degrees();
     }
 
-    public DriveTo line(double x1, double y1, double heading1, double x2, double y2, double heading2) {
-        return DriveTo.line(robot,x1,y1,heading1,x2,y2,heading2);
+    public DriveTo line(double x1, double y1, double heading1, double x2, double y2, double heading2,double timeout) {
+        return DriveTo.line(robot,x1,y1,heading1,x2,y2,heading2,timeout);
     }
 
     public DriveTo curve(double x1, double y1, double heading1,
                          double xC, double yC, double headingC,
-                         double x2, double y2, double heading2) {
-        return DriveTo.curve(robot,x1,y1,heading1,xC,yC,headingC,x2,y2,heading2);
+                         double x2, double y2, double heading2,
+                         double timeout) {
+        return DriveTo.curve(robot,x1,y1,heading1,xC,yC,headingC,x2,y2,heading2,timeout);
     }
 
     public void setPos(Pose pose) {

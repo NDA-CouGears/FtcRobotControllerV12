@@ -8,6 +8,7 @@ import com.pedropathing.ivy.behaviors.EndCondition;
 import com.pedropathing.ivy.behaviors.InterruptedBehavior;
 import com.pedropathing.math.Pose;
 import com.pedropathing.paths.Path;
+import com.qualcomm.robotcore.util.ElapsedTime;
 
 import org.firstinspires.ftc.teamcode.RobotParent;
 import org.firstinspires.ftc.teamcode.hardwaresubsystems.DriveTrain;
@@ -18,30 +19,34 @@ import java.util.Set;
 public class DriveTo implements Command {
     private final RobotParent robot;
     private Path path;
+    private ElapsedTime timer;
+    private double timeout;
 
-    private DriveTo(RobotParent robot, Path path) {
+    private DriveTo(RobotParent robot, Path path, double timeout) {
         this.robot = robot;
         this.path = path;
+        this.timeout = timeout;
     }
 
     /**
      * @param heading1 should be in degrees
      */
-    public static DriveTo line(RobotParent robot, double x1, double y1, double heading1, double x2, double y2, double heading2) {
+    public static DriveTo line(RobotParent robot, double x1, double y1, double heading1, double x2, double y2, double heading2, double timeout) {
         Pose start = DriveTrain.createPose(x1, y1, heading1);
         Pose end = DriveTrain.createPose(x2, y2, heading2);
         Path path  = Paths.line(start, end).linear(start, end);
-        return new DriveTo(robot, path);
+        return new DriveTo(robot, path, timeout);
     }
 
     public static DriveTo curve(RobotParent robot, double x1, double y1, double heading1,
                                 double xC, double yC, double headingC,
-                                double x2, double y2, double heading2) {
+                                double x2, double y2, double heading2,
+                                double timeout) {
         Pose start = DriveTrain.createPose(x1, y1, heading1);
         Pose control = DriveTrain.createPose(xC, yC, headingC);
         Pose end = DriveTrain.createPose(x2, y2, heading2);
         Path path  = Paths.curve(start, control, end).linear(start, end);
-        return new DriveTo(robot, path);
+        return new DriveTo(robot, path, timeout);
     }
 
     @Override
@@ -72,12 +77,13 @@ public class DriveTo implements Command {
     @Override
     public void start() {
         robot.drive.driveToPath(path);
+        timer = new ElapsedTime();
     }
 
     @Override
     public boolean done() {
         // it's done if drive isn't busy (sri's second comment of the season)
-        return !robot.drive.isBusy();
+        return (!robot.drive.isBusy() || timer.seconds() >= timeout);
     }
 
     @Override
