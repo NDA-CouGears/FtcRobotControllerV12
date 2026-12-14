@@ -33,6 +33,7 @@ public class Config extends HardwareSubsystem {
             json.put("blueAlliance", blueAlliance);
             json.put("startPos", startPos);
             json.put("delay", delay);
+            writer.write(json.toString());
 
         } catch (Exception e) {
             throw new RuntimeException(e);
@@ -89,7 +90,7 @@ public class Config extends HardwareSubsystem {
         }
 
         // Navigate between menu options
-        if (gamepad.dpad_down && curMenu < 3) {
+        if (gamepad.dpad_down && curMenu < 2) {
             curMenu++;
             dpadPressed = true;
         } else if (gamepad.dpad_up && curMenu > 0) {
@@ -125,9 +126,10 @@ public class Config extends HardwareSubsystem {
                                 startPos = "AUDIENCE";
                                 break;
                         }
+                        break;
                     case 2:
                         if (delay + delta >= 0) delay += delta;
-
+                        break;
                 }
             }
 

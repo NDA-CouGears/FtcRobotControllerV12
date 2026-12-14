@@ -33,6 +33,17 @@ public class DriveTrain extends HardwareSubsystem {
         return DriveTo.curve(robot,x1,y1,heading1,xC,yC,headingC,x2,y2,heading2,timeout);
     }
 
+    public DriveTo curve(double x1, double y1, double heading1,
+                         double xC1, double yC1, double headingC1,
+                         double xC2, double yC2, double headingC2,
+                         double xC3, double yC3, double headingC3,
+                         double x2, double y2, double heading2,
+                         double timeout) {
+        return DriveTo.curve(robot,x1,y1, heading1,
+                                xC1,yC1,headingC1,
+                                x2,y2,heading2,timeout);
+    }
+
     public void setPos(Pose pose) {
         follower.setPose(pose);
         follower.update();
@@ -52,7 +63,7 @@ public class DriveTrain extends HardwareSubsystem {
 
     public void mirror() {
         double axis = 70.75;
-        factory = factory.mirrorY(axis).mirrorY(axis);
+        factory = factory.mirrorY(axis).mirrorX(axis);
     }
 
     /**

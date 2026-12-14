@@ -33,7 +33,7 @@ public class SetShootSpeed implements Command {
 
     @Override
     public Set<Object> requirements() {
-        return Collections.emptySet();
+        return Collections.singleton(robot.shoot);
     }
 
     @Override
@@ -65,7 +65,7 @@ public class SetShootSpeed implements Command {
     @Override
     public boolean done() {
         if (!wait) return true;
-        return (timer.milliseconds()>=500) && (Math.abs(robot.shoot.getSpeed() - Shoot.MAX_SHOOT_SPEED*multiplier)<=10);
+        return (timer.milliseconds()>=500) && (Math.abs(robot.shoot.getSpeed() - Shoot.MAX_SHOOT_SPEED*multiplier)<=20);
     }
 
     @Override

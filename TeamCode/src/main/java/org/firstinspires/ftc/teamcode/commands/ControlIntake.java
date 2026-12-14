@@ -33,7 +33,7 @@ public class ControlIntake implements Command {
 
     @Override
     public Set<Object> requirements() {
-        return Collections.emptySet();
+        return Collections.singleton(robot.intake);
     }
 
     @Override

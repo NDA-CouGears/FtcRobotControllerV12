@@ -58,7 +58,7 @@ public class Launch implements Command {
 
     @Override
     public boolean done() {
-        return remainingShots == 0 && kickState == WAIT_DOWN;
+        return remainingShots <= 0 && kickState == WAIT_DOWN;
     }
 
     @Override
@@ -89,5 +89,6 @@ public class Launch implements Command {
 
     @Override
     public void end(EndCondition endCondition) {
+        robot.shoot.kick(false);
     }
 }

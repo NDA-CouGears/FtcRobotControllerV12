@@ -25,6 +25,7 @@ public class Intake extends HardwareSubsystem {
         intakeSpinny = robot.hardwareMap.get(DcMotorEx.class, "intake spinny");
         intakeSpinny.setDirection(DcMotor.Direction.REVERSE);
         picker = robot.hardwareMap.get(Servo.class, "picker");
+        pickerUp();
     }
 
     public void pickerUp() {
