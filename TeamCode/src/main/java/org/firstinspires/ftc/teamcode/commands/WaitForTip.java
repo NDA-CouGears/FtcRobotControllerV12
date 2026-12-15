@@ -24,7 +24,7 @@ public class WaitForTip implements Command {
 
     @Override
     public Set<Object> requirements() {
-        return Collections.emptySet();
+        return Collections.singleton(robot.vision);
     }
 
     @Override

@@ -90,14 +90,16 @@ public class Vision extends HardwareSubsystem{
         for (AprilTagDetection tag : tagProcessor.getDetections()) {
             if (tag instanceof AprilTagClusterDetection) {
                 AprilTagClusterDetection cluster = (AprilTagClusterDetection)tag;
-                String name = ((AprilTagClusterDetection) cluster).metadata.name;
-                if (cluster.ftcPose.z > 0){
+                if (cluster.metadata != null) {
+                    String name = ((AprilTagClusterDetection) cluster).metadata.name;
+                    if (cluster.ftcPose.y >= 58) {
 
+                    }
+                    if (red && audience && name.equals("RED AUDIENCE")) return true;
+                    else if (!red && audience && name.equals("BLUE AUDIENCE")) return true;
+                    else if (red && !audience && name.equals("RED SCORING")) return true;
+                    else if (!red && !audience && name.equals("BLUE SCORING")) return true;
                 }
-                if (red && audience && name.equals("RED AUDIENCE")) return true;
-                else if (!red && audience && name.equals("BLUE AUDIENCE")) return true;
-                else if (red && !audience && name.equals("RED SCORING")) return true;
-                else if (!red && !audience && name.equals("BLUE SCORING")) return true;
             }
         }
         return false;

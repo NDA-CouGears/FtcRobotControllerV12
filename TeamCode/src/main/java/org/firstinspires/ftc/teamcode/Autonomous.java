@@ -9,6 +9,7 @@ import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 
 import org.firstinspires.ftc.teamcode.commands.ControlIntake;
+import org.firstinspires.ftc.teamcode.commands.DriveTo;
 import org.firstinspires.ftc.teamcode.commands.SetShootSpeed;
 import org.firstinspires.ftc.teamcode.commands.Launch;
 import org.firstinspires.ftc.teamcode.commands.Wait;
@@ -16,6 +17,7 @@ import org.firstinspires.ftc.teamcode.commands.WaitForTip;
 import org.firstinspires.ftc.teamcode.hardwaresubsystems.DriveTrain;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 
 @com.qualcomm.robotcore.eventloop.opmode.Autonomous(name = "auto")
 public class Autonomous extends RobotParent{
@@ -41,27 +43,32 @@ public class Autonomous extends RobotParent{
 
         if ((config.startPos.equals("AUDIENCE") && !config.blueAlliance) ||
             (config.startPos.equals("SCORING") && config.blueAlliance)) {
-            drive.setPos(DriveTrain.createPose(57, 9, 270));
+            drive.setPos(DriveTrain.createPose(55, 9, 270));
             commands.add(new SetShootSpeed(this, .44, true));
             //commands.add(new Wait(this,2)); // make a wait for shoot speed
             commands.add(new Launch(this, 4));
             commands.add(intakeOn(this, 0.5, true));
-            commands.add(drive.curve(57, 9, 270, 27, 37.07, 270, 11, 11.5, 270,1));
+            commands.add(drive.curve(55, 9, 270, 27, 37.07, 270, 11, 11.5, 270,2));
             commands.add(new Wait(this, 4));
             commands.add(intakeOff(this));
-            commands.add(drive.curve(11,11.5,270,24,96,0,57,132.5,90,2));
             commands.add(new SetShootSpeed(this, .44, true));
-            //commands.add(new Wait(this,2));
+            // MAKE SURE THIS ARRAY'S LENGTH IS DIVISIBLE BY THREE
+            double[] controlPoints = {45.11, 56.68, 210, 0, 138.47, 150, 71.67, 114.57, 90};
+            commands.add(DriveTo.curve(this,11,11.5,270, controlPoints,
+                    64,131,90, 4));
             commands.add(new Launch(this, 4));
-            commands.add(drive.line(57, 132.5, 90, 12, 95, 270,2));
+            commands.add(drive.line(64, 131, 90, 10, 116, 90,2));
             commands.add(new SetShootSpeed(this,0, false));
         }
         else if ((config.startPos.equals("SCORING") && !config.blueAlliance) ||
                 (config.startPos.equals("AUDIENCE") && config.blueAlliance)) {
-            // JUST TESTING RANDOMLY
-            drive.setPos(DriveTrain.createPose(59,133,90));
-            commands.add(new Wait(this,5));
-            commands.add(drive.line(59,133,90,59,120,90,2));
+            drive.setPos(DriveTrain.createPose(61, 131.5, 90));
+            commands.add(new SetShootSpeed(this, .44, false));
+            commands.add(new WaitForTip(this, !config.blueAlliance, config.startPos.equals("AUDIENCE")));
+            commands.add(new Launch(this, 4));
+            commands.add(new SetShootSpeed(this,0,false));
+            // eat flower
+            commands.add(drive.curve(61,131.5,90,61,105,90,10,116,90,2));
         }
 
         Command autoRoutine = sequential(commands.toArray(new Command[0]));
