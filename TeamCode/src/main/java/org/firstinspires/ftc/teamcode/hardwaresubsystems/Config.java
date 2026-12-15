@@ -20,6 +20,7 @@ public class Config extends HardwareSubsystem {
     public boolean blueAlliance = false;
     public String startPos = "AUDIENCE";
     public int delay = 0;
+    public boolean testMode = false;
 
     @Override
     public void init(RobotParent robotParent) {
@@ -33,6 +34,7 @@ public class Config extends HardwareSubsystem {
             json.put("blueAlliance", blueAlliance);
             json.put("startPos", startPos);
             json.put("delay", delay);
+            json.put("testMode", testMode);
             writer.write(json.toString());
 
         } catch (Exception e) {
@@ -52,9 +54,10 @@ public class Config extends HardwareSubsystem {
             reader.read(buffer);
             JSONObject json = new JSONObject(new String(buffer));
 
-            blueAlliance = json.getBoolean("blueAlliance");
-            startPos = json.getString("startPos");
-            delay = json.getInt("delay");
+            if (json.has("blueAlliance")) blueAlliance = json.getBoolean("blueAlliance");
+            if (json.has("startPos")) startPos = json.getString("startPos");
+            if (json.has("delay")) delay = json.getInt("delay");
+            if (json.has("testMode")) testMode = json.getBoolean("testMode");
 
         } catch (Exception e) {
             throw new RuntimeException(e);
@@ -73,6 +76,7 @@ public class Config extends HardwareSubsystem {
         telemetry.addLine(String.format("%s alliance %s", curMenu == 0 ? "*" : "-", blueAlliance ? "BLUE" : "RED"));
         telemetry.addLine(String.format("%s start position %s", curMenu == 1 ? "*" : "-", startPos));
         telemetry.addLine(String.format("%s delay %s", curMenu == 2 ? "*" : "-", delay));
+        telemetry.addLine(String.format("%s test mode %s", curMenu == 3 ? "*" : "-", testMode));
 
 
         // Do not allow another input after the dpad was pressed until it is released
@@ -90,7 +94,7 @@ public class Config extends HardwareSubsystem {
         }
 
         // Navigate between menu options
-        if (gamepad.dpad_down && curMenu < 2) {
+        if (gamepad.dpad_down && curMenu < 3) {
             curMenu++;
             dpadPressed = true;
         } else if (gamepad.dpad_up && curMenu > 0) {
@@ -129,6 +133,9 @@ public class Config extends HardwareSubsystem {
                         break;
                     case 2:
                         if (delay + delta >= 0) delay += delta;
+                        break;
+                    case 3:
+                        testMode = !testMode;
                         break;
                 }
             }

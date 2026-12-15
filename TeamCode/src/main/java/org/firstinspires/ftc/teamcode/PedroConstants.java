@@ -53,6 +53,7 @@ public class PedroConstants {
                 c.coast.set(Controller.proportionalFeedforward(0.016478405486530165));
                 c.brake.set(Controller.proportionalFeedforward(0.01400664466355064));
 
+                c.headingConstraint.set(0.007);
                 c.headingFeedback.set(Controller.proportional(4.7057475740170585));
                 c.headingBrakeCoefficients.set(Vector2D.cartesian(0.04468290697126152, 0.008304159988827874));
 

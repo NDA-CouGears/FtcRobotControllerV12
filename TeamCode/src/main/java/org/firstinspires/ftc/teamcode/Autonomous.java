@@ -41,7 +41,24 @@ public class Autonomous extends RobotParent{
         // REMINDER: add delay from config
         if (config.delay > 0) commands.add(new Wait(this, config.delay));
 
-        if ((config.startPos.equals("AUDIENCE") && !config.blueAlliance) ||
+        if (config.testMode) {
+            drive.setPos(DriveTrain.createPose(55, 9, 270));
+            commands.add(drive.line(55,9,270,55,9,180,2));
+            commands.add(new Wait(this,2));
+            commands.add(drive.line(55,9,180,55,9,90,2));
+            commands.add(new Wait(this,2));
+            commands.add(drive.line(55,9,90,55,9,0,2));
+
+            /*
+            commands.add(drive.line(55,9,270,27,37,270,3));
+            commands.add(drive.line(27,37,270,11,11.5,270,3));
+            commands.add(new Wait(this,1));
+            commands.add(drive.line(11,11.5,270,64,131,90,4));
+
+             */
+
+        }
+        else if ((config.startPos.equals("AUDIENCE") && !config.blueAlliance) ||
             (config.startPos.equals("SCORING") && config.blueAlliance)) {
             drive.setPos(DriveTrain.createPose(55, 9, 270));
             commands.add(new SetShootSpeed(this, .44, true));
