@@ -73,12 +73,17 @@ public class Autonomous extends RobotParent{
             commands.add(new Launch(this, 4));
             commands.add(intakeOn(this, 0.5, true));
             commands.add(drive.line(55, 9, 270, 24,48,180,2));
-            commands.add(new Wait(this, 4));
-            commands.add(intakeOff(this));
+            commands.add(new Picker(this,true));
+            commands.add(intakeOn(this, .5, true));
+            commands.add(drive.line(24,48,180,10,48,180,2));
+            commands.add(new Wait(this,2));
+            commands.add(drive.line(10,48,180,24,48,180,2));
+            commands.add(new Picker(this,false));
+            commands.add(intakeOn(this,.5,false));
             commands.add(new SetShootSpeed(this, .44, true));
             // MAKE SURE THIS ARRAY'S LENGTH IS DIVISIBLE BY THREE
-            double[] controlPoints = {45.11, 56.68, 210, 0, 138.47, 150, 71.67, 114.57, 90};
-            commands.add(DriveTo.curve(this,11,11.5,270, controlPoints,
+            double[] controlPoints = {43.95, 45.25, 180, 0, 138.47, 180, 58.31, 114.96, 180};
+            commands.add(DriveTo.curve(this,24,48,180, controlPoints,
                     64,127.4,90, 4));
             commands.add(new WaitForTip(this, !config.blueAlliance, !config.startPos.equals("AUDIENCE")));
             commands.add(new Launch(this, 4));
