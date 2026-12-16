@@ -1,19 +1,26 @@
 package org.firstinspires.ftc.teamcode;
 
+import static com.pedropathing.ivy.groups.Groups.parallel;
 import static com.pedropathing.ivy.groups.Groups.sequential;
 
 import static org.firstinspires.ftc.teamcode.commands.ControlIntake.intakeOff;
 import static org.firstinspires.ftc.teamcode.commands.ControlIntake.intakeOn;
+import static org.firstinspires.ftc.teamcode.commands.Picker.pickerDown;
+import static org.firstinspires.ftc.teamcode.commands.Picker.pickerUp;
+
+
 
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 
 import org.firstinspires.ftc.teamcode.commands.ControlIntake;
 import org.firstinspires.ftc.teamcode.commands.DriveTo;
+import org.firstinspires.ftc.teamcode.commands.Picker;
 import org.firstinspires.ftc.teamcode.commands.SetShootSpeed;
 import org.firstinspires.ftc.teamcode.commands.Launch;
 import org.firstinspires.ftc.teamcode.commands.Wait;
 import org.firstinspires.ftc.teamcode.commands.WaitForTip;
+import org.firstinspires.ftc.teamcode.commands.Picker;
 import org.firstinspires.ftc.teamcode.hardwaresubsystems.DriveTrain;
 
 import java.util.ArrayList;
@@ -83,9 +90,28 @@ public class Autonomous extends RobotParent{
             commands.add(new SetShootSpeed(this, .44, false));
             commands.add(new WaitForTip(this, !config.blueAlliance, config.startPos.equals("AUDIENCE")));
             commands.add(new Launch(this, 4));
-            commands.add(new SetShootSpeed(this,0,false));
-            // eat flower
-            commands.add(drive.curve(61,131.5,90,61,105,90,10,116,90,2));
+            commands.add(
+                    parallel(
+                            (drive.curve(61, 131.5, 90, 55, 120, 90, 47, 125, 90, 2)),
+                            sequential(
+                                    new Wait(this, 0.5),
+                                    pickerDown(this),
+                                    intakeOn(this, 0.5, true))));
+            commands.add(drive.line(47, 125, 90, 47, 129, 90, 0.5));
+            commands.add(new Wait(this, 2));
+            commands.add(drive.line(47,129,90,47, 125, 90, 1));
+            commands.add(
+                    parallel(
+                        drive.curve(47,125,90,55, 115, 90, 61, 131.5, 90, 1.5),
+                        sequential(
+                                new Wait(this, 1),
+                                intakeOff(this),
+                                pickerUp(this))));
+            commands.add(new Launch(this, 4));
+            commands.add(parallel(
+                            drive.curve(61, 131.5, 90, 55, 115, 90, 15, 120, 90, 1.5),
+                            new SetShootSpeed(this, 0, false)));
+
         }
 
         Command autoRoutine = sequential(commands.toArray(new Command[0]));
