@@ -61,7 +61,7 @@ public class DriveTo implements Command {
         Pose start = DriveTrain.createPose(x1, y1, heading1);
         points.add(start);
 
-        for (int i = 0; i < controlPoints.length/3; i+=3) {
+        for (int i = 0; i < controlPoints.length-2; i+=3) {
             double x = controlPoints[i];
             double y = controlPoints[i+1];
             double heading = controlPoints[i+2];

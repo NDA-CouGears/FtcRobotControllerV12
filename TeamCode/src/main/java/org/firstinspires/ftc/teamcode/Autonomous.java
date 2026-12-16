@@ -73,6 +73,7 @@ public class Autonomous extends RobotParent{
             double[] controlPoints = {45.11, 56.68, 210, 0, 138.47, 150, 71.67, 114.57, 90};
             commands.add(DriveTo.curve(this,11,11.5,270, controlPoints,
                     64,131,90, 4));
+            commands.add(new WaitForTip(this, !config.blueAlliance, !config.startPos.equals("AUDIENCE")));
             commands.add(new Launch(this, 4));
             commands.add(drive.line(64, 131, 90, 10, 116, 90,2));
             commands.add(new SetShootSpeed(this,0, false));
