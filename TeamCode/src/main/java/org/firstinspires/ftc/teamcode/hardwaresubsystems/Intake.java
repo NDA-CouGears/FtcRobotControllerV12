@@ -17,6 +17,8 @@ public class Intake extends HardwareSubsystem {
 
     // target RPM * ticks per revolution / 60 (ticks per minute / 60 = ticks per second)
     private final int INTAKE_SPEED = 6000*28/60; //don't know rpm's from this
+    private final double PICKER_UP = .92;
+    private final double PICKER_DOWN = .375;
     
 
     @Override
@@ -29,15 +31,14 @@ public class Intake extends HardwareSubsystem {
     }
 
     public void pickerUp() {
-        picker.setPosition(0.85);
+        picker.setPosition(PICKER_UP);
     }
 
-    public void pickerDown() {
-        picker.setPosition(0.375);
+    public void pickerDown() { picker.setPosition(PICKER_DOWN);
     }
 
     public boolean isPickerDown() {
-        return (picker.getPosition() == .375);
+        return (picker.getPosition() == PICKER_DOWN);
     }
 
     public void setIntakeSpeed(double speed) {
