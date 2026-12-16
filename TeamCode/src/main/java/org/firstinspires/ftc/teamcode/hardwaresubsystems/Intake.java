@@ -36,6 +36,10 @@ public class Intake extends HardwareSubsystem {
         picker.setPosition(0.375);
     }
 
+    public boolean isPickerDown() {
+        return (picker.getPosition() == .375);
+    }
+
     public void setIntakeSpeed(double speed) {
         speed = Range.clip(speed,-1,1);
         intakeSpinny.setVelocity(speed * INTAKE_SPEED);

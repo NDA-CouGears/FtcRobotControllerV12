@@ -7,7 +7,6 @@ import com.pedropathing.ivy.behaviors.EndCondition;
 import com.pedropathing.ivy.behaviors.InterruptedBehavior;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.teamcode.Autonomous;
 import org.firstinspires.ftc.teamcode.RobotParent;
 import org.firstinspires.ftc.teamcode.hardwaresubsystems.Shoot;
 
@@ -19,7 +18,8 @@ public class SetShootSpeed implements Command {
     public RobotParent robot;
     public double multiplier;
     public boolean wait;
-    private ElapsedTime timer;
+    private ElapsedTime minTimer;
+    private ElapsedTime overshootTimer;
 
     public SetShootSpeed(RobotParent robot, double multiplier, boolean wait) {
         this.robot = robot;
@@ -59,13 +59,19 @@ public class SetShootSpeed implements Command {
     @Override
     public void start() {
         robot.shoot.setShooter(multiplier);
-        if (wait) timer = new ElapsedTime();
+        if (wait) minTimer = new ElapsedTime();
     }
 
     @Override
     public boolean done() {
         if (!wait) return true;
-        return (timer.milliseconds()>=500) && (Math.abs(robot.shoot.getSpeed() - Shoot.MAX_SHOOT_SPEED*multiplier)<=20);
+        // wait a minimum of .3 seconds to process and see if it's spun up
+        else if (overshootTimer == null && minTimer.milliseconds()>=300 && (Math.abs(robot.shoot.getSpeed() - Shoot.MAX_SHOOT_SPEED*multiplier)<=20)) {
+            overshootTimer = new ElapsedTime();
+        }
+        // .1 seconds after spin-up, NOW return done if it's at target speed again
+        // shoutout Mr. Bianchi and the MVT
+        return overshootTimer.milliseconds()>=100 && (Math.abs(robot.shoot.getSpeed() - Shoot.MAX_SHOOT_SPEED*multiplier)<=20);
     }
 
     @Override

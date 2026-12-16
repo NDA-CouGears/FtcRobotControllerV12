@@ -37,11 +37,13 @@ public class ManualDrive implements Command {
     private boolean intakeOn = false;
 
     private boolean shootOn = false;
+    private boolean pickerDown = false;
     private ElapsedTime timer = new ElapsedTime();
 
     public ManualDrive(RobotParent robot, Gamepad gamepad) {
         this.robot = robot;
         this.gamepad = gamepad;
+        this.pickerDown = robot.intake.isPickerDown();
     }
 
     // True when the driver is moving any drive stick past the deadband.
@@ -89,6 +91,7 @@ public class ManualDrive implements Command {
         intakeOn();
         shootOn();
         shootPollen();
+        flowerPicker();
     }
 
     @Override
@@ -146,5 +149,13 @@ public class ManualDrive implements Command {
         if (timer.milliseconds() > 500){
             robot.shoot.kick(false); //optimize
         }
+    }
+
+    public void flowerPicker() {
+        if (gamepad.aWasPressed()) {
+            pickerDown = !pickerDown;
+        }
+        if (pickerDown) robot.intake.pickerDown();
+        else robot.intake.pickerUp();
     }
 }
