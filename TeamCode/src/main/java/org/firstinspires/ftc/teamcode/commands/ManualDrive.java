@@ -91,6 +91,7 @@ public class ManualDrive implements Command {
         intakeOn();
         shootOn();
         shootPollen();
+        flowerPicker();
     }
 
     @Override
@@ -150,7 +151,7 @@ public class ManualDrive implements Command {
         }
     }
 
-    public void flowerPicker(boolean down) {
+    public void flowerPicker() {
         if (gamepad.aWasPressed()) {
             pickerDown = !pickerDown;
         }

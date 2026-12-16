@@ -65,9 +65,12 @@ public class SetShootSpeed implements Command {
     @Override
     public boolean done() {
         if (!wait) return true;
+        // wait a minimum of .3 seconds to process and see if it's spun up
         else if (overshootTimer == null && minTimer.milliseconds()>=300 && (Math.abs(robot.shoot.getSpeed() - Shoot.MAX_SHOOT_SPEED*multiplier)<=20)) {
             overshootTimer = new ElapsedTime();
         }
+        // .1 seconds after spin-up, NOW return done if it's at target speed again
+        // shoutout Mr. Bianchi and the MVT
         return overshootTimer.milliseconds()>=100 && (Math.abs(robot.shoot.getSpeed() - Shoot.MAX_SHOOT_SPEED*multiplier)<=20);
     }
 
