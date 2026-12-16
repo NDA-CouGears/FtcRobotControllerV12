@@ -27,6 +27,7 @@ public class ControlIntake implements Command {
         return new ControlIntake(robot,speed);
     }
 
+
     public static ControlIntake intakeOff(RobotParent robot) {
         return new ControlIntake(robot,0);
     }
@@ -57,9 +58,7 @@ public class ControlIntake implements Command {
     }
 
     @Override
-    public void start() {
-        robot.intake.setIntakeSpeed(speed);
-    }
+    public void start() {robot.intake.setIntakeSpeed(speed);}
 
     @Override
     public boolean done() {
